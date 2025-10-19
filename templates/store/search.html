@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mb-12">
+    <h1 class="text-4xl md:text-5xl font-serif font-bold text-primary">Search Results</h1>
+    {% if query %}
+        <p class="mt-2 text-lg text-gray-600">Showing results for: <span class="font-semibold">{{ query }}</span></p>
+    {% endif %}
+</div>
+
+{% if results %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {% for product in results %}
+            {% include 'partials/_product_card.html' with product=product %}
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-16">
+        <h2 class="text-2xl font-semibold text-gray-700">No results found</h2>
+        <p class="text-gray-500 mt-2">We couldn't find any products matching your search. Try a different keyword.</p>
+        <a href="{% url 'products' %}" class="mt-6 inline-block bg-primary text-white py-2 px-6 rounded-lg hover:bg-opacity-90 transition">Browse All Products</a>
+    </div>
+{% endif %}
+{% endblock %}

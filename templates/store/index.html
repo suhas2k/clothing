@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="space-y-16">
+  <!-- Hero Section -->
+  <section class="relative h-[60vh] bg-cover bg-center rounded-xl overflow-hidden" style="background-image: url('https://picsum.photos/seed/hero/1600/900');">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="relative h-full flex flex-col items-center justify-center text-center text-white px-4">
+      <h1 class="text-5xl md:text-7xl font-serif font-bold tracking-tight">Elegance Redefined</h1>
+      <p class="mt-4 text-lg md:text-xl max-w-2xl">Discover timeless Indian ethnic wear that tells a story of heritage and craftsmanship.</p>
+      <a href="{% url 'products' %}" class="mt-8 bg-primary hover:bg-opacity-90 text-white font-bold py-3 px-8 rounded-lg transition duration-300">Shop The Collection</a>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section>
+    <h2 class="text-3xl font-serif font-bold text-center text-text-dark mb-8">Featured Products</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      {% for product in featured_products %}
+        {% include 'partials/_product_card.html' with product=product %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- AI Style Advisor -->
+  <section class="bg-white p-8 rounded-xl shadow-lg">
+    <div id="style-advisor-wrapper">
+      <div class="text-center">
+        <h2 class="text-3xl font-serif font-bold text-primary mb-2">AI Style Advisor</h2>
+        <p class="text-gray-600 mb-6 max-w-2xl mx-auto">Tell us about your event, and our AI will curate the perfect look for you from our collection.</p>
+      </div>
+      <form id="style-advisor-form" class="max-w-xl mx-auto space-y-4">
+        {% csrf_token %}
+        <div>
+          <label for="occasion" class="block text-sm font-medium text-gray-700">What's the occasion?</label>
+          <input type="text" id="occasion" name="occasion" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary/50 focus:border-primary/50" placeholder="e.g., Friend's Wedding, Diwali Party...">
+        </div>
+        <div>
+          <label for="style" class="block text-sm font-medium text-gray-700">Any preferred style?</label>
+          <input type="text" id="style" name="style" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary/50 focus:border-primary/50" placeholder="e.g., Traditional, Modern, Minimalist...">
+        </div>
+        <div class="text-center">
+            <button type="submit" class="bg-accent text-white font-bold py-2 px-6 rounded-lg hover:bg-opacity-90 transition">Get Recommendations</button>
+        </div>
+      </form>
+      <div id="style-advisor-results" class="mt-8"></div>
+    </div>
+    <script>
+        document.getElementById('style-advisor-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const resultsDiv = document.getElementById('style-advisor-results');
+            resultsDiv.innerHTML = '<div class="flex justify-center items-center"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div><p class="ml-3">Our AI is thinking...</p></div>';
+
+            const formData = new FormData(this);
+            const data = {
+                occasion: formData.get('occasion'),
+                style: formData.get('style'),
+                budget: '' // Optional budget field can be added here
+            };
+
+            fetch("{% url 'style_advisor_api' %}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.error) {
+                    resultsDiv.innerHTML = `<p class="text-center text-red-500">${result.error}</p>`;
+                    return;
+                }
+                
+                let html = '<h3 class="text-2xl font-serif font-bold text-center text-text-dark mb-6">Here are some ideas for you:</h3>';
+                html += '<div class="space-y-6">';
+
+                const allProducts = {{ products|safe }};
+
+                result.recommendations.forEach(rec => {
+                    const product = allProducts.find(p => p.id === rec.productId);
+                    if (product) {
+                        html += `
+                        <div class="flex flex-col md:flex-row items-center bg-gray-50 p-4 rounded-lg shadow-sm space-y-4 md:space-y-0 md:space-x-6">
+                            <img src="${product.imageUrl}" alt="${product.name}" class="w-32 h-40 object-cover rounded-md flex-shrink-0">
+                            <div class="text-center md:text-left">
+                                <h4 class="text-xl font-semibold text-primary">${product.name}</h4>
+                                <p class="text-gray-600 mt-1">${rec.reason}</p>
+                                <a href="/product/${product.id}/" class="text-accent hover:underline mt-2 inline-block">View Product &rarr;</a>
+                            </div>
+                        </div>
+                        `;
+                    }
+                });
+                html += '</div>';
+                resultsDiv.innerHTML = html;
+            })
+            .catch(error => {
+                resultsDiv.innerHTML = `<p class="text-center text-red-500">An unexpected error occurred. Please try again later.</p>`;
+                console.error('Error:', error);
+            });
+        });
+    </script>
+  </section>
+</div>
+{% endblock %}

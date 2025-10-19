@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mb-12">
+    <h1 class="text-4xl md:text-5xl font-serif font-bold text-primary">My Wishlist</h1>
+    <p class="mt-2 text-lg text-gray-600">Your collection of favorite pieces.</p>
+</div>
+
+{% if wishlist %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {% for product in wishlist %}
+            {% include 'partials/_product_card.html' with product=product %}
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-16">
+        <svg class="w-24 h-24 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.5l1.318-1.182a4.5 4.5 0 116.364 6.364L12 20.25l-7.682-7.682a4.5 4.5 0 010-6.364z"></path></svg>
+        <h2 class="text-2xl font-semibold text-gray-700">Your wishlist is empty</h2>
+        <p class="text-gray-500 mt-2">Explore our collection and save your favorites!</p>
+        <a href="{% url 'products' %}" class="mt-6 inline-block bg-primary text-white py-2 px-6 rounded-lg hover:bg-opacity-90 transition">Discover Products</a>
+    </div>
+{% endif %}
+{% endblock %}

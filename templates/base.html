@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B-UNIQ - Indian Ethnic Wear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#800020', // Maroon
+              'secondary': '#FFD700', // Gold
+              'accent': '#004d40', // Deep Teal
+              'background': '#FFF8F0', // Creamy background
+              'text-dark': '#333333',
+              'text-light': '#F5F5F5',
+            },
+            fontFamily: {
+              'serif': ['Lora', 'serif'],
+              'sans': ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <style>
+      /* Simple transition for cart sidebar */
+      #cart-sidebar {
+        transition: transform 0.3s ease-in-out;
+      }
+      .cart-open {
+        transform: translateX(0);
+      }
+      .cart-closed {
+        transform: translateX(100%);
+      }
+    </style>
+</head>
+<body class="bg-background font-sans text-text-dark">
+    <div class="flex flex-col min-h-screen relative">
+        
+        {% include 'partials/_header.html' %}
+        
+        {% include 'partials/_cart_sidebar.html' %}
+
+        <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        {% include 'partials/_footer.html' %}
+    </div>
+
+    <script>
+        // Cart Sidebar Toggle
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const openCartButton = document.getElementById('open-cart-button');
+        const closeCartButton = document.getElementById('close-cart-button');
+        const cartOverlay = document.getElementById('cart-overlay');
+
+        function toggleCart() {
+            cartSidebar.classList.toggle('cart-closed');
+            cartSidebar.classList.toggle('cart-open');
+            cartOverlay.classList.toggle('hidden');
+        }
+
+        if (openCartButton) openCartButton.addEventListener('click', toggleCart);
+        if (closeCartButton) closeCartButton.addEventListener('click', toggleCart);
+        if (cartOverlay) cartOverlay.addEventListener('click', toggleCart);
+
+        // Add to Wishlist AJAX
+        document.querySelectorAll('.toggle-wishlist-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productId = this.dataset.productId;
+                const url = this.href;
+                
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}',
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const heartIcon = this.querySelector('svg path');
+                        if (data.in_wishlist) {
+                            heartIcon.setAttribute('fill', 'currentColor');
+                            this.querySelector('svg').classList.remove('text-gray-400');
+                            this.querySelector('svg').classList.add('text-primary');
+                        } else {
+                            heartIcon.setAttribute('fill', 'none');
+                             this.querySelector('svg').classList.add('text-gray-400');
+                            this.querySelector('svg').classList.remove('text-primary');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

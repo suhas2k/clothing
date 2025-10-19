@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mb-12">
+    <h1 class="text-4xl md:text-5xl font-serif font-bold text-primary">Our Collection</h1>
+    <p class="mt-2 text-lg text-gray-600">Explore our curated selection of fine Indian ethnic wear.</p>
+</div>
+
+<div class="flex flex-col md:flex-row gap-8">
+    <!-- Filters -->
+    <aside class="w-full md:w-1/4 lg:w-1/5">
+        <h2 class="text-xl font-semibold mb-4 border-b pb-2">Filters</h2>
+        <div class="space-y-2">
+            <h3 class="font-semibold text-gray-800">Category</h3>
+            <a href="{% url 'products' %}" class="block py-1 px-2 rounded hover:bg-primary/10 {% if not selected_category %}font-bold text-primary{% endif %}">All</a>
+            {% for category in categories %}
+            <a href="?category={{ category }}" class="block py-1 px-2 rounded hover:bg-primary/10 {% if selected_category == category %}font-bold text-primary{% endif %}">{{ category }}</a>
+            {% endfor %}
+        </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <main class="w-full md:w-3/4 lg:w-4/5">
+        <div class="flex justify-between items-center mb-6">
+            <p class="text-gray-600">{{ products|length }} products found</p>
+            <form method="GET">
+                <input type="hidden" name="category" value="{{ selected_category|default:'' }}">
+                <select name="sort" onchange="this.form.submit()" class="border rounded-md px-3 py-2">
+                    <option value="">Default Sorting</option>
+                    <option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                </select>
+            </form>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {% for product in products %}
+                {% include 'partials/_product_card.html' with product=product %}
+            {% empty %}
+                <p class="col-span-full text-center text-gray-500">No products found for this category.</p>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}

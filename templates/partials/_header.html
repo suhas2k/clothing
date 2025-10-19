@@ -1,0 +1,42 @@
+<header class="bg-background/80 backdrop-blur-md shadow-md sticky top-0 z-40">
+  <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <div class="flex items-center">
+        <a href="{% url 'index' %}" class="text-3xl font-serif font-bold text-primary">B-UNIQ</a>
+      </div>
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="{% url 'index' %}" class="text-gray-600 hover:text-primary transition">Home</a>
+        <a href="{% url 'products' %}" class="text-gray-600 hover:text-primary transition">Our Collection</a>
+      </div>
+      <div class="flex items-center space-x-5">
+        <form action="{% url 'search' %}" method="GET" class="hidden md:block relative">
+          <input type="search" name="q" placeholder="Search..." class="bg-gray-100 border border-gray-300 rounded-full py-2 pl-4 pr-10 focus:outline-none focus:ring-2 focus:ring-primary/50 transition w-40 md:w-56" value="{{ query|default:'' }}">
+          <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </button>
+        </form>
+        <a href="{% url 'wishlist' %}" class="relative text-gray-600 hover:text-primary transition">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.5l1.318-1.182a4.5 4.5 0 116.364 6.364L12 20.25l-7.682-7.682a4.5 4.5 0 010-6.364z"></path></svg>
+          {% if wishlist_item_count > 0 %}
+          <span class="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">{{ wishlist_item_count }}</span>
+          {% endif %}
+        </a>
+        <button id="open-cart-button" class="relative text-gray-600 hover:text-primary transition">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+          {% if cart_item_count > 0 %}
+          <span class="absolute -top-1 -right-2 bg-primary text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">{{ cart_item_count }}</span>
+          {% endif %}
+        </button>
+        {% if user %}
+          <a href="{% if user.isAdmin %}{% url 'admin_dashboard' %}{% else %}{% url 'account' %}{% endif %}" class="text-gray-600 hover:text-primary transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          </a>
+        {% else %}
+          <a href="{% url 'login' %}" class="text-gray-600 hover:text-primary transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+</header>

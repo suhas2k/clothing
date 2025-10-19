@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="text-4xl font-serif font-bold text-primary text-center mb-10">Checkout</h1>
+
+{% if not cart_items %}
+    <div class="text-center py-16">
+        <h2 class="text-2xl font-semibold text-gray-700">Your cart is empty</h2>
+        <a href="{% url 'products' %}" class="mt-6 inline-block bg-primary text-white py-2 px-6 rounded-lg hover:bg-opacity-90 transition">Start Shopping</a>
+    </div>
+{% else %}
+<form method="POST" action="{% url 'checkout' %}">
+{% csrf_token %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <!-- Shipping Details -->
+    <div class="bg-white p-8 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-semibold mb-6">Shipping Information</h2>
+        <div class="space-y-4">
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                <input type="text" id="name" name="name" value="{{ user.name }}" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2">
+            </div>
+             <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" id="email" name="email" value="{{ user.email }}" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2">
+            </div>
+            <div>
+                <label for="address" class="block text-sm font-medium text-gray-700">Address</label>
+                <input type="text" id="address" name="address" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+                    <input type="text" id="city" name="city" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2">
+                </div>
+                 <div>
+                    <label for="postal_code" class="block text-sm font-medium text-gray-700">Postal Code</label>
+                    <input type="text" id="postal_code" name="postal_code" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="lg:sticky top-24 self-start">
+        <div class="bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-semibold mb-6">Order Summary</h2>
+            <div class="space-y-4 border-b pb-4">
+                {% for item in cart_items %}
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center">
+                        <img src="{{ item.imageUrl }}" alt="{{ item.name }}" class="w-16 h-20 object-cover rounded mr-4">
+                        <div>
+                            <p class="font-semibold">{{ item.name }}</p>
+                            <p class="text-sm text-gray-500">Qty: {{ item.quantity }}</p>
+                        </div>
+                    </div>
+                    <p>₹{{ item.item_total|floatformat:2 }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="space-y-2 mt-4">
+                <div class="flex justify-between">
+                    <span>Subtotal</span>
+                    <span>₹{{ cart_total|floatformat:2 }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Shipping</span>
+                    <span>₹500.00</span>
+                </div>
+                <div class="flex justify-between font-bold text-xl border-t pt-2 mt-2">
+                    <span>Total</span>
+                    <span>₹{{ cart_total|add:500|floatformat:2 }}</span>
+                </div>
+            </div>
+            <button type="submit" class="w-full mt-6 bg-primary text-white font-bold py-3 rounded-lg hover:bg-opacity-90 transition">Place Order</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% endblock %}
