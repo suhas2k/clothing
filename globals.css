@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-main: #F9F9F7;
+  --bg-surface: #FFFFFF;
+  --bg-obsidian: #0A0A0A;
+  --bg-obsidian-subtle: #141414;
+  --text-primary: #0A0A0A;
+  --text-secondary: #5A5A5C;
+  --text-muted: #8E8E93;
+  --text-inverted: #F9F9F7;
+  --accent-champagne: #C5A880;
+  --accent-champagne-hover: #B3956E;
+  --accent-gold-light: #F4EDE4;
+  --border-color: rgba(10, 10, 10, 0.1);
+  --border-strong: #0A0A0A;
+  --border-light: rgba(10, 10, 10, 0.06);
+  --glass-bg: rgba(249, 249, 247, 0.85);
+  --glass-border: rgba(197, 168, 128, 0.25);
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --shadow-elevated: 0 20px 40px rgba(0, 0, 0, 0.08);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --radius-sharp: 0px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* Glassmorphism Classes */
+.glass-header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-modal {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(197, 168, 128, 0.3);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(10, 10, 10, 0.06);
+}
+
+/* Custom Luxury Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: #D1D1D1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-champagne);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Interactive elements & hover transitions */
+.hover-zoom-img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .hover-zoom-img {
+  transform: scale(1.04);
+}
+
+.btn-obsidian {
+  background-color: var(--bg-obsidian);
+  color: var(--text-inverted);
+  border: 1px solid var(--bg-obsidian);
+  transition: all 0.25s ease;
+}
+.btn-obsidian:hover {
+  background-color: var(--accent-champagne);
+  border-color: var(--accent-champagne);
+  color: #0A0A0A;
+}
+
+.btn-outline-obsidian {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition: all 0.25s ease;
+}
+.btn-outline-obsidian:hover {
+  background-color: var(--bg-obsidian);
+  color: var(--text-inverted);
+}
+
+.btn-champagne {
+  background-color: var(--accent-champagne);
+  color: #0A0A0A;
+  border: 1px solid var(--accent-champagne);
+  transition: all 0.25s ease;
+}
+.btn-champagne:hover {
+  background-color: var(--bg-obsidian);
+  border-color: var(--bg-obsidian);
+  color: var(--text-inverted);
+}
+
+/* Minimalist underline text input */
+.input-minimal {
+  border: none;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.2);
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+  padding: 0.75rem 0;
+  transition: border-color 0.2s ease;
+}
+.input-minimal:focus {
+  border-bottom-color: var(--accent-champagne);
+}

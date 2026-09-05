@@ -1,0 +1,12 @@
+{
+  "name": "buniq-clothing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "B-UNIQ Clothing Luxury E-Commerce Platform",
+  "scripts": {
+    "start": "cd server && node server.js",
+    "test": "cd server && npm test",
+    "test:e2e": "node server/scripts/verify_e2e_journey.js",
+    "seed": "cd server && node scripts/seed.js"
+  }
+}
